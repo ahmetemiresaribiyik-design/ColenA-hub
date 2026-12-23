@@ -8,4 +8,4 @@ Once releases begin:
 - `notes/` has the release notes, one file per version.
 - The update packages themselves are on this repository's **Releases** page.
 
-ColenA always asks before installing an update, and keeps the previous version so you can go back.
+Updates are installed only when you choose to. The new version is checked before it replaces the old one, and the old version is removed after the new one starts successfully. Your accounts and files are not touched.
