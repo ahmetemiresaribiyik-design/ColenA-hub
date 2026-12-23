@@ -1,0 +1,44 @@
+catalog = colena
+serial = 1
+
+[Hızlı Not]
+type = app
+source = official
+folder = Store/hizli-not
+file = hizli-not.rhai
+size = 560
+sha256 = 46677be3359cd31120e3da9544cb0d964d33e83fdf88d0945a57cc1f106548d5
+version = 1.0
+author = ColenA
+github = ahmetemiresaribiyik-design
+description = Yazdığınız satırı tarih ve saatiyle Belgeler klasöründeki bir dosyaya ekler.
+category = Tools
+license = ColenA Standard License
+
+[Kronometre]
+type = app
+source = official
+folder = Store/kronometre
+file = kronometre.rhai
+size = 848
+sha256 = 07c92f742431c4f4fb79b2f9a9f44fcf3b10a99a324de70055baaf4607d97da9
+version = 1.0
+author = ColenA
+github = ahmetemiresaribiyik-design
+description = Geçen süreyi dakika ve saniyeyle ölçer.
+category = Tools
+license = ColenA Standard License
+
+[Yazı Tura]
+type = app
+source = official
+folder = Store/yazi-tura
+file = yazi-tura.rhai
+size = 624
+sha256 = 737f8dc64e6bf7370dd30434039bac5df4b124e0eac13004781070d487d674d0
+version = 1.0
+author = ColenA
+github = ahmetemiresaribiyik-design
+description = Yazı mı tura mı atar ve sonuçları sayar.
+category = Games
+license = ColenA Standard License
