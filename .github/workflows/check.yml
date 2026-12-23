@@ -1,0 +1,24 @@
+name: Check apps
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      # The checker comes from the main branch, so a pull request cannot change its own check.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: base
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: new
+          persist-credentials: false
+      # Files from the pull request are only read, never run.
+      - run: python3 -I base/.github/scripts/check.py base new "$AUTHOR" "$OWNER"
+        env:
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+          OWNER: ${{ github.repository_owner }}

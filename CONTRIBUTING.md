@@ -1,0 +1,55 @@
+# Submitting an app
+
+> The store is not open yet and ColenA has no public release, so you cannot test an app today.
+> These rules are published early and may change before the store opens.
+
+## 1. Create a folder
+
+Fork this repository and add one folder under `Community/`. Use lowercase English letters, digits and hyphens for its name:
+
+```
+Community/my-app/
+├── app.set
+├── icon.png          square PNG, 64 to 256 pixels
+├── screenshot.png    optional
+├── My App.rhai
+└── LICENSE
+```
+
+## 2. Fill in `app.set`
+
+```
+name = My App
+version = 1.0
+author = Your name or nickname
+github = your-github-username
+description = One sentence about what the app does.
+category = Tools
+file = My App.rhai
+license = MIT
+```
+
+- `category` is one of `Tools`, `Games`, `Graphics`, `Sound`, `Education`, `Internet`, `Other`.
+- `version` uses numbers and dots, for example `1.0` or `1.2.1`.
+- `author` and `github` are public. You do not have to use your real name.
+
+## 3. Open a pull request
+
+Send one app per pull request. An automatic check looks at the folder, then a person reviews the code.
+The app appears in ColenA only after it is approved and the catalog is signed.
+
+## Rules
+
+- Only `.rhai` apps are accepted for now, because their code can be read and reviewed.
+- The app must do what its description says. No hidden behavior, no collecting of personal data.
+- Only include code, images and sounds you have the right to share.
+- The whole folder must be 5 MB or smaller.
+
+## Updating your app
+
+Change the files, increase `version`, and open a new pull request from the same GitHub account.
+The check marks updates that come from a different account.
+
+## Removing an app
+
+Open an issue. Apps that turn out to be harmful are removed from the catalog.
