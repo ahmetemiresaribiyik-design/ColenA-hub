@@ -1,0 +1,8 @@
+name = Yazı Tura
+version = 1.0
+author = ColenA
+github = ahmetemiresaribiyik-design
+description = Yazı mı tura mı atar ve sonuçları sayar.
+category = Games
+file = yazi-tura.rhai
+license = ColenA Standard License

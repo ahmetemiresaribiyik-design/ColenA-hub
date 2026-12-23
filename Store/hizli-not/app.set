@@ -1,0 +1,8 @@
+name = Hızlı Not
+version = 1.0
+author = ColenA
+github = ahmetemiresaribiyik-design
+description = Yazdığınız satırı tarih ve saatiyle Belgeler klasöründeki bir dosyaya ekler.
+category = Tools
+file = hizli-not.rhai
+license = ColenA Standard License
