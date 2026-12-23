@@ -31,6 +31,7 @@ license = MIT
 
 - `category` is one of `Tools`, `Games`, `Graphics`, `Sound`, `Education`, `Internet`, `Other`.
 - `version` uses numbers and dots, for example `1.0` or `1.2.1`.
+- If the app needs other apps from the catalog, add `requires = First App, Second App`.
 - `author` and `github` are public. You do not have to use your real name.
 
 ## 3. Open a pull request
@@ -52,4 +53,5 @@ The check marks updates that come from a different account.
 
 ## Removing an app
 
-Open an issue. Apps that turn out to be harmful are removed from the catalog.
+Open an issue. Apps that turn out to be harmful are withdrawn: they can no longer be installed,
+and ColenA stops running copies that are already installed.
