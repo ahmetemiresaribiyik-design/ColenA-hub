@@ -1,0 +1,8 @@
+name = Yılan
+version = 1.0
+author = ColenA
+github = ahmetemiresaribiyik-design
+description = Yemleri yiyip uzayan yılanı oklarla yönetin; duvara ve kendinize çarpmayın. Rekorunuz saklanır.
+category = Games
+file = yilan.ex
+license = ColenA Standard License

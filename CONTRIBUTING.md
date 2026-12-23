@@ -11,7 +11,7 @@ Fork this repository and add one folder under `Community/`. Use lowercase Englis
 Community/my-app/
 ├── app.set
 ├── icon.png          square PNG, 64 to 256 pixels
-├── screenshot.png    optional
+├── screenshot.png    optional, shown on the app's page; at most 1920x1200 pixels
 ├── My App.rhai
 └── LICENSE
 ```
@@ -41,7 +41,7 @@ The app appears in ColenA only after it is approved and the catalog is signed.
 
 ## Rules
 
-- Only `.rhai` apps are accepted for now, because their code can be read and reviewed.
+- Only `.rhai` apps are accepted here, because their code can be read and reviewed. Compiled `.ex` programs are limited to the official apps in `Store/`.
 - The app must do what its description says. No hidden behavior, no collecting of personal data.
 - Only include code, images and sounds you have the right to share.
 - The whole folder must be 5 MB or smaller.

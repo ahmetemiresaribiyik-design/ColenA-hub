@@ -1,8 +1,8 @@
 name = Yazı Tura
-version = 1.0
+version = 2.0
 author = ColenA
 github = ahmetemiresaribiyik-design
-description = Yazı mı tura mı atar ve sonuçları sayar.
+description = Para atar, sonuçları sayar ve son atışları gösterir. Boşluk tuşuyla ya da paraya tıklayarak atılır.
 category = Games
-file = yazi-tura.rhai
+file = yazi-tura.ex
 license = ColenA Standard License

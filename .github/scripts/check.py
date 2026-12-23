@@ -12,6 +12,7 @@ import sys
 CATEGORIES = {"Tools", "Games", "Graphics", "Sound", "Education", "Internet", "Other"}
 FIELDS = ["name", "version", "author", "github", "description", "category", "file", "license"]
 LIMIT = 5 * 1024 * 1024
+SCREENSHOT = (1920, 1200)
 
 
 def files(root):
@@ -52,8 +53,21 @@ def png_size(data):
     return struct.unpack(">II", data[16:24])
 
 
+def colena_program(data):
+    """A 64-bit x86 executable with no interpreter: the only kind ColenA loads as .ex."""
+    if len(data) < 64 or data[:7] != b"\x7fELF\x02\x01\x01":
+        return False
+    kind, machine = struct.unpack("<HH", data[16:20])
+    table, = struct.unpack("<Q", data[32:40])
+    size, count = struct.unpack("<HH", data[54:58])
+    if kind != 2 or machine != 62 or size != 56 or table + size * count > len(data):
+        return False
+    return all(struct.unpack("<I", data[table + i * size:][:4])[0] != 3 for i in range(count))
+
+
 def check_app(path, old, new, author, owner):
     errors = []
+    official = path.split(os.sep)[0] == "Store" and author == owner
     app = {p[len(path) + 1:]: d for p, d in new.items() if p.startswith(path + os.sep)}
     before = {p[len(path) + 1:]: d for p, d in old.items() if p.startswith(path + os.sep)}
 
@@ -98,22 +112,31 @@ def check_app(path, old, new, author, owner):
 
     program = s.get("file", "")
     if program:
-        if "/" in program or "\\" in program or not program.endswith(".rhai"):
-            errors.append("app.set: 'file' must be a .rhai file in the app folder")
+        kinds = (".ex", ".rhai") if official else (".rhai",)
+        if "/" in program or "\\" in program or not program.endswith(kinds):
+            errors.append(f"app.set: 'file' must be a {' or '.join(kinds)} file in the app folder")
         elif program not in app:
             errors.append(f"{program} is missing")
+        elif program.endswith(".ex") and not colena_program(app[program]):
+            errors.append(f"{program} is not a ColenA program")
     for n, d in app.items():
         if n.endswith(".rhai"):
             try:
                 d.decode("utf-8")
             except UnicodeDecodeError:
                 errors.append(f"{n} is not UTF-8 text")
+        if official and n == program and n.endswith(".ex"):
+            continue
         if n.lower().endswith((".ex", ".exe", ".dll", ".so", ".elf")) or d[:4] == b"\x7fELF" or d[:2] == b"MZ":
-            errors.append(f"{n}: compiled programs are not accepted yet")
+            errors.append(f"{n}: compiled programs are not accepted")
     if "icon.png" in app:
         size = png_size(app["icon.png"])
         if not size or size[0] != size[1] or not 64 <= size[0] <= 256:
             errors.append("icon.png must be a square PNG, 64 to 256 pixels")
+    if "screenshot.png" in app:
+        size = png_size(app["screenshot.png"])
+        if not size or not (0 < size[0] <= SCREENSHOT[0] and 0 < size[1] <= SCREENSHOT[1]):
+            errors.append(f"screenshot.png must be a PNG, at most {SCREENSHOT[0]}x{SCREENSHOT[1]} pixels")
 
     if s.get("name"):
         for p, d in new.items():
