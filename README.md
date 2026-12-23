@@ -5,7 +5,7 @@ ColenA releases, official apps and community apps are published here.
 
 ![ColenA desktop and app menu](About/screenshots/menu.png)
 
-> **Status: early development (0.5.0).** There is no public download yet, and the store is not open yet.
+> **Status: early development (0.5.0).** There is no public download yet. The store has its first apps.
 > The first public release is planned as **ColenA 27**.
 
 ## What's here
@@ -21,7 +21,7 @@ Want to make an app? Read [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## How it works
 
-ColenA has no server of its own. It will read this repository directly:
+ColenA has no server of its own. It reads this repository directly:
 
 1. Apps and updates are listed in signed files.
 2. The files are signed offline with a private key that is never stored on GitHub.

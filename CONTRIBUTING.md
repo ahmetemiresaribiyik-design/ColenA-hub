@@ -1,7 +1,7 @@
 # Submitting an app
 
-> The store is not open yet and ColenA has no public release, so you cannot test an app today.
-> These rules are published early and may change before the store opens.
+> ColenA has no public release yet, so you cannot test an app today.
+> These rules are published early and may change before the first release.
 
 ## 1. Create a folder
 
