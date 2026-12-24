@@ -1,44 +1,66 @@
 catalog = colena
-serial = 1
+serial = 2
 
 [Hızlı Not]
-type = app
+type = program
 source = official
 folder = Store/hizli-not
-file = hizli-not.rhai
-size = 560
-sha256 = 46677be3359cd31120e3da9544cb0d964d33e83fdf88d0945a57cc1f106548d5
-version = 1.0
+file = hizli-not.ex
+size = 20024
+sha256 = a3eb64fb4a06a5857cfacc90b15c51df9f292ec5e5d9bf1f0315d70ecc962e50
+version = 2.0
 author = ColenA
 github = ahmetemiresaribiyik-design
-description = Yazdığınız satırı tarih ve saatiyle Belgeler klasöründeki bir dosyaya ekler.
+description = Yazdığınız satırı tarih ve saatiyle Belgeler klasöründeki Hızlı notlar.txt dosyasına ekler, son notları listeler.
 category = Tools
 license = ColenA Standard License
+icon = 0e04111ad69c3c715fa456d1180e5f2f1f6e1a9af1b9d10004bdd4b5c1236494
+screenshot = 8430a11426b5cc8da50e7e3e459b13997874b994dab514bb200ce022e6f62f28
 
 [Kronometre]
-type = app
+type = program
 source = official
 folder = Store/kronometre
-file = kronometre.rhai
-size = 848
-sha256 = 07c92f742431c4f4fb79b2f9a9f44fcf3b10a99a324de70055baaf4607d97da9
-version = 1.0
+file = kronometre.ex
+size = 12744
+sha256 = dea2a96c4483596035cdbcd093394e99c0adb0bde0e8530059c0367c5e475f7b
+version = 2.0
 author = ColenA
 github = ahmetemiresaribiyik-design
-description = Geçen süreyi dakika ve saniyeyle ölçer.
+description = Süreyi salise hassasiyetiyle ölçer, turları listeler. Boşluk başlatır ve durdurur, T tur ekler.
 category = Tools
 license = ColenA Standard License
+icon = e0c1ff7c5e9973a01f3222a11d4236b998f12cf41818f427a6eb975052766c46
+screenshot = 45907211064b44b0920cbfa82be2014435dc2fe77ee13a9772d1b4289d6dd53f
 
 [Yazı Tura]
-type = app
+type = program
 source = official
 folder = Store/yazi-tura
-file = yazi-tura.rhai
-size = 624
-sha256 = 737f8dc64e6bf7370dd30434039bac5df4b124e0eac13004781070d487d674d0
+file = yazi-tura.ex
+size = 13808
+sha256 = b8c130bd86acf990cf155760f9d70d2f0674f705f96959209d69a83f93efea33
+version = 2.0
+author = ColenA
+github = ahmetemiresaribiyik-design
+description = Para atar, sonuçları sayar ve son atışları gösterir. Boşluk tuşuyla ya da paraya tıklayarak atılır.
+category = Games
+license = ColenA Standard License
+icon = 338275396ea53d313092aa65da82c4dbc1d506646aacfeb29117d61340ec7ce4
+screenshot = 719aa2c70ead7adb70d8d9756d13ba6cef4810e2927ae696e821ab5a19fc2ce9
+
+[Yılan]
+type = program
+source = official
+folder = Store/yilan
+file = yilan.ex
+size = 16408
+sha256 = df932ab168df54f31c376ecd4de5ff35d76357e8eb72b4f55cb7c592183c4e19
 version = 1.0
 author = ColenA
 github = ahmetemiresaribiyik-design
-description = Yazı mı tura mı atar ve sonuçları sayar.
+description = Yemleri yiyip uzayan yılanı oklarla yönetin; duvara ve kendinize çarpmayın. Rekorunuz saklanır.
 category = Games
 license = ColenA Standard License
+icon = 7eb5e91c7252ec305cad9fddf39fc1eea128cd9ec197ad5551e1e136119e7da4
+screenshot = 9469e23f4c008034220d966a5ab99e94acb1803b55ec97c8fffd647e9d63638a
