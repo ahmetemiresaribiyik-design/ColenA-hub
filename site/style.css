@@ -1,0 +1,84 @@
+@font-face { font-family: "Noto Sans"; src: url(noto-sans.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Noto Sans"; src: url(noto-sans-bold.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+
+/* Horizon by day, Night in dark mode: ColenA's own wallpapers */
+:root {
+  --sky1: #3f7bea; --sky2: #9cc8ff; --sky3: #ffe0cc; --glow: #ffe9c4; --sun: #fff8e8;
+  --h1: #9fb4f2; --h2: #6e8fe6; --h3: #3f72cf; --h4: #14508e;
+  --ground: #f3f6fd; --panel: #ffffff; --ink: #16233f; --soft: #54617d; --line: #d5deef; --link: #2456cc;
+  --lead: #0e1d3d;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --sky1: #0a1030; --sky2: #2a1e66; --sky3: #6a3a94; --glow: #46509c; --sun: #f4f1ff;
+    --h1: #4a358c; --h2: #3a2a78; --h3: #2c2162; --h4: #14123a;
+    --ground: #101430; --panel: #1b2044; --ink: #e9ecff; --soft: #a9b1d8; --line: #323a6c; --link: #94b0ff;
+    --lead: #ffffff;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; padding-bottom: 88px; background: var(--ground); color: var(--ink); font: 17px/1.6 "Noto Sans", system-ui, sans-serif; }
+:root:not([data-lang="tr"]) body span[lang="tr"], [data-lang="tr"] body span[lang="en"] { display: none; }
+a { color: var(--link); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid #ff9417; outline-offset: 3px; border-radius: 6px; }
+h1, h2, h3 { line-height: 1.15; text-wrap: balance; margin: 0; }
+h2 { font-size: clamp(1.6rem, 3.4vw, 2.3rem); letter-spacing: -.015em; }
+
+.sky { position: relative; overflow: hidden; padding: 0 24px;
+  background: radial-gradient(circle at 74% 62%, var(--glow), transparent 38%), linear-gradient(var(--sky1), var(--sky2) 48%, var(--sky3) 82%); }
+.top { display: flex; align-items: center; justify-content: space-between; max-width: 1120px; margin: auto; padding: 20px 0; }
+.brand { display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 700; font-size: 1.2rem; text-decoration: none; }
+.brand img { background: #fff; border-radius: 9px; padding: 4px; }
+.langs { display: flex; background: rgb(10 25 70 / .38); border-radius: 12px; padding: 3px; }
+.langs button { font: inherit; font-size: .88rem; color: #fff; background: none; border: 0; border-radius: 9px; padding: 6px 12px; min-height: 36px; cursor: pointer; }
+.langs [aria-pressed="true"] { background: #fff; color: #16233f; font-weight: 700; }
+
+.intro { position: relative; z-index: 2; max-width: 1120px; margin: clamp(32px, 7vh, 80px) auto 44px; color: var(--lead); }
+.intro h1 { font-size: clamp(2.3rem, 6.4vw, 4.4rem); letter-spacing: -.03em; max-width: 13em; }
+.intro p { max-width: 38em; font-size: 1.12rem; margin: 20px 0 28px; }
+.button { display: inline-block; background: #fff; color: #16233f; font-weight: 700; text-decoration: none; padding: 13px 22px; border-radius: 14px; }
+.button:hover { background: #ffe9c4; }
+
+.screen { position: relative; z-index: 2; max-width: 980px; margin: 0 auto -8px; }
+.screen img { display: block; width: 100%; height: auto; border-radius: 16px; box-shadow: 0 24px 60px rgb(10 25 70 / .45); }
+.hills { position: absolute; z-index: 1; left: 0; bottom: 0; width: 100%; height: 340px; }
+.h1 { fill: var(--h1); } .h2 { fill: var(--h2); } .h3 { fill: var(--h3); } .h4 { fill: var(--h4); }
+.sky { padding-bottom: 72px; }
+
+main { max-width: 1168px; margin: auto; padding: 0 24px; }
+section { padding-top: 88px; }
+.shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 28px; margin-top: 32px; }
+.shots figure { margin: 0; }
+.shots img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
+.shots figcaption { padding-top: 12px; color: var(--soft); }
+.shots b { display: block; color: var(--ink); font-size: 1.1rem; }
+.also { max-width: 46em; margin-top: 36px; }
+#store > p { max-width: 42em; }
+
+.store { list-style: none; margin: 28px 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 16px; }
+.store li { display: flex; gap: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+.store img { flex: none; width: 56px; height: 56px; }
+.store p { margin: 6px 0 8px; font-size: .95rem; line-height: 1.5; }
+.store small { color: var(--soft); }
+
+.get { display: grid; grid-template-columns: 5fr 6fr; gap: 24px 56px; }
+dl { margin: 0; }
+dt { font-weight: 700; }
+dd { margin: 2px 0 14px; padding-bottom: 14px; border-bottom: 1px solid var(--line); color: var(--soft); }
+dd:last-child { border: 0; }
+
+footer { max-width: 1168px; margin: 56px auto 0; padding: 20px 24px; border-top: 1px solid var(--line); color: var(--soft); font-size: .92rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 24px; }
+
+/* The dock, with ColenA's rainbow edge */
+.dock { position: fixed; z-index: 5; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; gap: 4px; padding: 7px; border-radius: 16px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 10px 30px rgb(10 25 70 / .28); }
+.dock::before { content: ""; position: absolute; left: 14px; right: 14px; top: -1px; height: 2px; background: linear-gradient(90deg, #ff5a6e, #ff9417, #ffd54a, #12b5a0, #3d7bff, #8b5cf6); }
+.dock a { color: var(--ink); text-decoration: none; font-weight: 700; font-size: .95rem; padding: 9px 18px; border-radius: 11px; }
+.dock a:hover { background: var(--ground); }
+
+@media (max-width: 720px) {
+  .shots, .get { grid-template-columns: minmax(0, 1fr); }
+  section { padding-top: 64px; }
+  .hills { height: 200px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

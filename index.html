@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>ColenA – a hobby operating system</title>
+<meta name="description" content="ColenA is a hobby operating system for 64-bit PCs, with its own kernel, desktop and apps, written in Rust.">
+<meta property="og:title" content="ColenA">
+<meta property="og:description" content="A hobby operating system with its own kernel, desktop and apps.">
+<meta property="og:image" content="https://ahmetemiresaribiyik-design.github.io/ColenA-hub/About/screenshots/menu.png">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="site/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site/style.css">
+<script src="site/lang.js"></script>
+<script src="site/store.js" defer></script>
+</head>
+<body>
+<header class="sky">
+  <div class="top">
+    <a class="brand" href="./"><img src="site/logo.svg" alt="" width="30" height="30">ColenA</a>
+    <div class="langs" role="group" aria-label="Language / Dil">
+      <button type="button" data-set="tr" lang="tr">Türkçe</button>
+      <button type="button" data-set="en" lang="en">English</button>
+    </div>
+  </div>
+  <div class="intro">
+    <h1><span lang="en">An operating system, built from the first line.</span><span lang="tr">İlk satırından yazılan bir işletim sistemi.</span></h1>
+    <p><span lang="en">ColenA is a hobby operating system for 64-bit PCs. It is not a Linux distribution: the kernel, the desktop and the built-in apps are its own, written in Rust.</span><span lang="tr">ColenA, 64 bit bilgisayarlar için bir hobi işletim sistemi. Bir Linux dağıtımı değil: çekirdeği, masaüstü ve uygulamaları kendisine ait, Rust ile yazılıyor.</span></p>
+    <a class="button" href="#get"><span lang="en">When can I try it?</span><span lang="tr">Ne zaman deneyebilirim?</span></a>
+  </div>
+  <figure class="screen"><img src="About/screenshots/menu.png" width="1280" height="800" alt="ColenA masaüstü ve uygulama menüsü / ColenA desktop and app menu"></figure>
+  <svg class="hills" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
+    <path class="h1" d="M0 96C240 20 420 90 700 62S1180 10 1440 66V320H0Z"/>
+    <path class="h2" d="M0 150C200 190 460 96 760 138S1220 196 1440 128V320H0Z"/>
+    <path class="h3" d="M0 226C300 160 520 236 820 206S1240 168 1440 216V320H0Z"/>
+    <path class="h4" d="M0 276C260 296 560 246 860 278S1280 290 1440 262V320H0Z"/>
+  </svg>
+</header>
+
+<main>
+  <section id="apps">
+    <h2><span lang="en">What you get when it starts</span><span lang="tr">Açılınca seni bekleyenler</span></h2>
+    <div class="shots">
+      <figure><img loading="lazy" src="About/screenshots/files.png" width="1280" height="800" alt=""><figcaption><b><span lang="en">File Manager</span><span lang="tr">Dosya Yöneticisi</span></b><span lang="en">Drag and drop, search, a recycle bin and ZIP archives. Files stay on your USB drive.</span><span lang="tr">Sürükle bırak, arama, çöp kutusu ve ZIP arşivleri. Dosyaların USB belleğinde kalır.</span></figcaption></figure>
+      <figure><img loading="lazy" src="About/screenshots/betacode.png" width="1280" height="800" alt=""><figcaption><b>BetaCode</b><span lang="en">A tabbed code editor. Press F5 to run what you wrote.</span><span lang="tr">Sekmeli kod düzenleyici. Yazdığını F5 ile çalıştırırsın.</span></figcaption></figure>
+      <figure><img loading="lazy" src="About/screenshots/linux-gcc.png" width="1280" height="800" alt=""><figcaption><b><span lang="en">Linux programs</span><span lang="tr">Linux programları</span></b><span lang="en">A compatibility layer runs unmodified programs such as Python, Git, curl and GCC.</span><span lang="tr">Uyumluluk katmanı Python, Git, curl ve GCC gibi programları değiştirmeden çalıştırır.</span></figcaption></figure>
+      <figure><img loading="lazy" src="About/screenshots/night-theme.png" width="1280" height="800" alt=""><figcaption><b><span lang="en">Three themes</span><span lang="tr">Üç tema</span></b><span lang="en">Horizon, Night and Dark. F2 switches between them.</span><span lang="tr">Ufuk, Gece ve Koyu. F2 ile değişir.</span></figcaption></figure>
+    </div>
+    <p class="also"><span lang="en">Also inside: Notepad, Paint, a calculator, a clock, an image viewer, a sound player, a minesweeper game, the Colmail mail app and the Wandering Wolf web browser. The interface is in Turkish; English is planned.</span><span lang="tr">Ayrıca: Not Defteri, Paint, Hesap Makinesi, Saat, Resim Görüntüleyici, Ses Çalar, Mayın Avı, Colmail e-posta uygulaması ve Wandering Wolf tarayıcısı. Arayüz Türkçe.</span></p>
+  </section>
+
+  <section id="store">
+    <h2>Colapp Store</h2>
+    <p><span lang="en">Apps are installed from inside ColenA. Every package is signed, and ColenA refuses anything that has been changed.</span><span lang="tr">Uygulamalar ColenA'nın içinden yüklenir. Her paket imzalıdır, değiştirilmiş olanı ColenA yüklemez.</span></p>
+    <ul id="list" class="store"></ul>
+    <p id="fallback"><a href="https://github.com/ahmetemiresaribiyik-design/ColenA-hub/tree/main/Store"><span lang="en">See the apps on GitHub</span><span lang="tr">Uygulamaları GitHub'da gör</span></a></p>
+    <p><a href="https://github.com/ahmetemiresaribiyik-design/ColenA-hub/blob/main/CONTRIBUTING.md"><span lang="en">How to submit your own app</span><span lang="tr">Kendi uygulamanı nasıl gönderirsin (İngilizce)</span></a></p>
+  </section>
+
+  <section id="get" class="get">
+    <div>
+      <h2><span lang="en">Not out yet</span><span lang="tr">Henüz yayınlanmadı</span></h2>
+      <p><span lang="en">ColenA is at version 0.5.0 and in early development. The first public release, <b>ColenA 27</b>, will be offered here as a disk image you write to a USB drive.</span><span lang="tr">ColenA 0.5.0 sürümünde ve geliştirmenin başlarında. İlk herkese açık sürüm <b>ColenA 27</b>, USB belleğe yazılan bir disk imajı olarak bu sayfadan indirilecek.</span></p>
+    </div>
+    <dl>
+      <dt><span lang="en">Tested on</span><span lang="tr">Denendiği yer</span></dt><dd><span lang="en">The QEMU emulator. Earlier builds have started on a ThinkPad E495.</span><span lang="tr">QEMU emülatörü. Eski sürümler ThinkPad E495'te açıldı.</span></dd>
+      <dt><span lang="en">Your internal disk</span><span lang="tr">Dahili disk</span></dt><dd><span lang="en">Not touched. ColenA starts from USB and saves there.</span><span lang="tr">Dokunulmaz. ColenA USB'den açılır, oraya kaydeder.</span></dd>
+      <dt><span lang="en">Not there yet</span><span lang="tr">Henüz yok</span></dt><dd><span lang="en">Wi-Fi, graphics acceleration and JavaScript in the browser. All three are planned.</span><span lang="tr">Wi-Fi, ekran kartı hızlandırması ve tarayıcıda JavaScript. Üçü de planda.</span></dd>
+      <dt><span lang="en">Price and license</span><span lang="tr">Ücret ve lisans</span></dt><dd><span lang="en">Free to use, closed source (ColenA Standard License).</span><span lang="tr">Ücretsiz, kapalı kaynak (ColenA Standart Lisansı).</span></dd>
+    </dl>
+  </section>
+</main>
+
+<footer>
+  <p><span lang="en">This site sets no cookies and does not track you.</span><span lang="tr">Bu site çerez kullanmaz, seni izlemez.</span></p>
+  <p><a href="https://github.com/ahmetemiresaribiyik-design/ColenA-hub">GitHub</a> · <a href="site/OFL.txt"><span lang="en">Font license</span><span lang="tr">Yazı tipi lisansı</span></a></p>
+</footer>
+
+<nav class="dock">
+  <a href="#apps"><span lang="en">Tour</span><span lang="tr">Tanıtım</span></a>
+  <a href="#store">Store</a>
+  <a href="#get"><span lang="en">Release</span><span lang="tr">Yayın</span></a>
+</nav>
+</body>
+</html>
