@@ -1,14 +1,21 @@
-# ColenA Hub
-
-The public home of **ColenA**, a hobby operating system written from scratch in Rust.
-ColenA releases, official apps and community apps are published here.
+<p align="center"><img src="site/icon.svg" alt="" width="96" height="96"></p>
+<h1 align="center">ColenA Hub</h1>
+<p align="center">The public home of <b>ColenA</b>, a hobby operating system written from scratch in Rust.</p>
+<p align="center">
+  <a href="https://ahmetemiresaribiyik-design.github.io/ColenA-hub/">Website</a> ·
+  <a href="https://github.com/ahmetemiresaribiyik-design/ColenA-hub/releases">Releases</a> ·
+  <a href="About/">About ColenA</a> ·
+  <a href="CONTRIBUTING.md">Make an app</a>
+</p>
 
 ![ColenA desktop and app menu](About/screenshots/menu.png)
 
-**Website:** https://ahmetemiresaribiyik-design.github.io/ColenA-hub/
+| | |
+|---|---|
+| ![BetaCode, the code editor](About/screenshots/betacode.png) | ![Settings](About/screenshots/settings.png) |
 
-> **Status: early development (0.5.0).** There is no public download yet. The store has its first apps.
-> The first public release is planned as **ColenA 27**.
+> **Status: early development (0.5.1).** There is no public download yet.
+> The first public release is planned as **ColenA 27**. It will appear on the Releases page and on the website.
 
 ## What's here
 
@@ -18,8 +25,6 @@ ColenA releases, official apps and community apps are published here.
 | [`Updates/`](Updates/) | ColenA version information and release notes |
 | [`Store/`](Store/) | Official apps |
 | [`Community/`](Community/) | Apps made by other people |
-
-Want to make an app? Read [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## How it works
 

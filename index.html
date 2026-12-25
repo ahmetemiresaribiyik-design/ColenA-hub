@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
 <title>ColenA – a hobby operating system</title>
 <meta name="description" content="ColenA is a hobby operating system for 64-bit PCs, with its own kernel, desktop and apps, written in Rust.">
 <meta property="og:title" content="ColenA">
@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="site/style.css">
 <script src="site/lang.js"></script>
 <script src="site/store.js" defer></script>
+<script src="site/release.js" defer></script>
 </head>
 <body>
 <header class="sky">
@@ -27,7 +28,7 @@
   <div class="intro">
     <h1><span lang="en">An operating system, built from the first line.</span><span lang="tr">İlk satırından yazılan bir işletim sistemi.</span></h1>
     <p><span lang="en">ColenA is a hobby operating system for 64-bit PCs. It is not a Linux distribution: the kernel, the desktop and the built-in apps are its own, written in Rust.</span><span lang="tr">ColenA, 64 bit bilgisayarlar için bir hobi işletim sistemi. Bir Linux dağıtımı değil: çekirdeği, masaüstü ve uygulamaları kendisine ait, Rust ile yazılıyor.</span></p>
-    <a class="button" href="#get"><span lang="en">When can I try it?</span><span lang="tr">Ne zaman deneyebilirim?</span></a>
+    <a class="button" href="#get"><b data-soon><span lang="en">When can I try it?</span><span lang="tr">Ne zaman deneyebilirim?</span></b><b data-out hidden><span lang="en">Download</span><span lang="tr">İndir:</span> ColenA <i data-version></i></b></a>
   </div>
   <figure class="screen"><img src="About/screenshots/menu.png" width="1280" height="800" alt="ColenA masaüstü ve uygulama menüsü / ColenA desktop and app menu"></figure>
   <svg class="hills" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
@@ -46,8 +47,10 @@
       <figure><img loading="lazy" src="About/screenshots/betacode.png" width="1280" height="800" alt=""><figcaption><b>BetaCode</b><span lang="en">A tabbed code editor. Press F5 to run what you wrote.</span><span lang="tr">Sekmeli kod düzenleyici. Yazdığını F5 ile çalıştırırsın.</span></figcaption></figure>
       <figure><img loading="lazy" src="About/screenshots/linux-gcc.png" width="1280" height="800" alt=""><figcaption><b><span lang="en">Linux programs</span><span lang="tr">Linux programları</span></b><span lang="en">A compatibility layer runs unmodified programs such as Python, Git, curl and GCC.</span><span lang="tr">Uyumluluk katmanı Python, Git, curl ve GCC gibi programları değiştirmeden çalıştırır.</span></figcaption></figure>
       <figure><img loading="lazy" src="About/screenshots/night-theme.png" width="1280" height="800" alt=""><figcaption><b><span lang="en">Three themes</span><span lang="tr">Üç tema</span></b><span lang="en">Horizon, Night and Dark. F2 switches between them.</span><span lang="tr">Ufuk, Gece ve Koyu. F2 ile değişir.</span></figcaption></figure>
+      <figure><img loading="lazy" src="About/screenshots/settings.png" width="1280" height="800" alt=""><figcaption><b><span lang="en">Settings</span><span lang="tr">Ayarlar</span></b><span lang="en">Colors, wallpaper, keyboard layout, sound, power and accessibility in one place.</span><span lang="tr">Renkler, duvar kâğıdı, klavye düzeni, ses, güç ve erişilebilirlik tek yerde.</span></figcaption></figure>
+      <figure><img loading="lazy" src="About/screenshots/wandering-wolf.png" width="1280" height="800" alt=""><figcaption><b>Wandering Wolf</b><span lang="en">A simple tabbed web browser. It does not run JavaScript yet.</span><span lang="tr">Sade, sekmeli bir web tarayıcısı. JavaScript henüz çalışmıyor.</span></figcaption></figure>
     </div>
-    <p class="also"><span lang="en">Also inside: Notepad, Paint, a calculator, a clock, an image viewer, a sound player, a minesweeper game, the Colmail mail app and the Wandering Wolf web browser. The interface is in Turkish; English is planned.</span><span lang="tr">Ayrıca: Not Defteri, Paint, Hesap Makinesi, Saat, Resim Görüntüleyici, Ses Çalar, Mayın Avı, Colmail e-posta uygulaması ve Wandering Wolf tarayıcısı. Arayüz Türkçe.</span></p>
+    <p class="also"><span lang="en">Also inside: Notepad, Paint, a calculator, a clock, an image viewer, a sound player, a minesweeper game and the Colmail mail app. The interface is in Turkish; English is planned.</span><span lang="tr">Ayrıca: Not Defteri, Paint, Hesap Makinesi, Saat, Resim Görüntüleyici, Ses Çalar, Mayın Avı ve Colmail e-posta uygulaması. Arayüz Türkçe.</span></p>
   </section>
 
   <section id="store">
@@ -59,10 +62,25 @@
   </section>
 
   <section id="get" class="get">
-    <div>
+    <div id="release" hidden>
+      <h2>ColenA <span data-version></span></h2>
+      <p class="facts"><span lang="en" id="facts-en"></span><span lang="tr" id="facts-tr"></span></p>
+      <p><a class="button strong" id="zip" href="https://github.com/ahmetemiresaribiyik-design/ColenA-hub/releases"><span lang="en">Download the disk image</span><span lang="tr">Disk imajını indir</span></a></p>
+      <div class="new"><span lang="en"><ul id="new-en"></ul></span><span lang="tr"><ul id="new-tr"></ul></span></div>
+      <p><a id="notes" href="https://github.com/ahmetemiresaribiyik-design/ColenA-hub/releases"><span lang="en">Release notes and known problems</span><span lang="tr">Sürüm notları ve bilinen eksikler</span></a></p>
+      <h3><span lang="en">Write it to a USB drive</span><span lang="tr">USB belleğe yazma</span></h3>
+      <ol>
+        <li><span lang="en">Unzip <code>colena.zip</code>. You get <code>colena.img</code>.</span><span lang="tr"><code>colena.zip</code> dosyasını aç, içinden <code>colena.img</code> çıkar.</span></li>
+        <li><span lang="en">Write the image with Rufus or balenaEtcher. <b>Everything on the USB drive is erased.</b></span><span lang="tr">İmajı Rufus ya da balenaEtcher ile yaz. <b>USB bellekteki her şey silinir.</b></span></li>
+        <li><span lang="en">Turn off Secure Boot in the computer's firmware settings and start from the USB drive.</span><span lang="tr">Bilgisayarın BIOS/UEFI ayarlarında Secure Boot'u kapat ve USB bellekten başlat.</span></li>
+      </ol>
+      <p id="sum-row" class="sum">SHA-256 <code id="sum"></code></p>
+    </div>
+    <div id="soon">
       <h2><span lang="en">Coming with ColenA 27</span><span lang="tr">ColenA 27 ile gelecek</span></h2>
       <p><span lang="en"><b>ColenA 27.0</b> is the first public release, planned for 2027. You will download it here as a disk image and write it to a USB drive.</span><span lang="tr"><b>ColenA 27.0</b> ilk herkese açık sürüm, 2027 için planlanıyor. Bu sayfadan disk imajı olarak indirip USB belleğe yazacaksın.</span></p>
       <p><span lang="en">It is still in development. The list shows the goals for 27.0; some of them are not finished and may change.</span><span lang="tr">Geliştirme sürüyor. Listedekiler 27.0'ın hedefleri; bir kısmı henüz bitmedi, değişebilir.</span></p>
+      <p><a href="https://github.com/ahmetemiresaribiyik-design/ColenA-hub/releases"><span lang="en">Releases on GitHub</span><span lang="tr">GitHub'daki sürümler</span></a></p>
     </div>
     <dl>
       <dt><span lang="en">Where it runs</span><span lang="tr">Nerede çalışır</span></dt><dd><span lang="en">From a USB drive, or installed on an NVMe disk in its own partition. Installing is optional, and ColenA never writes to Windows partitions.</span><span lang="tr">USB bellekten ya da NVMe diske, kendi bölümüne kurularak. Kurulum isteğe bağlıdır, ColenA Windows bölümlerine hiç yazmaz.</span></dd>
@@ -75,7 +93,7 @@
 </main>
 
 <footer>
-  <p><span lang="en">This site sets no cookies and does not track you.</span><span lang="tr">Bu site çerez kullanmaz, seni izlemez.</span></p>
+  <p><span lang="en">This site sets no cookies and does not track you. It asks GitHub for the latest release.</span><span lang="tr">Bu site çerez kullanmaz, seni izlemez. Son sürümü GitHub'a sorar.</span></p>
   <p><a href="https://github.com/ahmetemiresaribiyik-design/ColenA-hub">GitHub</a> · <a href="site/OFL.txt"><span lang="en">Font license</span><span lang="tr">Yazı tipi lisansı</span></a></p>
 </footer>
 
