@@ -7,20 +7,20 @@
   });
   if (!answer.ok) return;
   // System releases are tagged v27.0; other tags hold packages
-  const file = (r) => (r.assets || []).find((a) => a.name === "colena.zip");
+  const file = (r) => (r.assets || []).find((a) => a.name === "colena.iso");
   const r = (await answer.json()).find((r) => !r.draft && !r.prerelease && /^v\d+(\.\d+)+$/.test(r.tag_name) && file(r));
   if (!r) return;
-  const zip = file(r);
+  const iso = file(r);
   const home = "https://github.com/" + repo + "/releases/";
-  if (!zip.browser_download_url.toLowerCase().startsWith((home + "download/").toLowerCase())) return;
+  if (!iso.browser_download_url.toLowerCase().startsWith((home + "download/").toLowerCase())) return;
 
   const id = (x) => document.getElementById(x);
   const version = r.tag_name.slice(1);
   document.querySelectorAll("[data-version]").forEach((e) => { e.textContent = version; });
-  id("zip").href = zip.browser_download_url;
+  id("iso").href = iso.browser_download_url;
   id("notes").href = home + "tag/" + r.tag_name;
   const day = new Date(r.published_at);
-  const megabytes = zip.size / 1048576;
+  const megabytes = iso.size / 1048576;
   for (const lang of ["en", "tr"]) {
     const date = day.toLocaleDateString(lang === "tr" ? "tr-TR" : "en-GB", { day: "numeric", month: "long", year: "numeric" });
     const size = megabytes.toLocaleString(lang, { maximumFractionDigits: megabytes < 10 ? 1 : 0 });
@@ -36,7 +36,7 @@
       id("new-" + lang).append(li);
     }
   }
-  const sum = /^sha256:([0-9a-f]{64})$/.exec(zip.digest || "");
+  const sum = /^sha256:([0-9a-f]{64})$/.exec(iso.digest || "");
   if (sum) id("sum").textContent = sum[1];
   else id("sum-row").hidden = true;
   id("soon").hidden = true;

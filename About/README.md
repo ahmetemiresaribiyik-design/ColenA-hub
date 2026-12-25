@@ -46,7 +46,7 @@ The interface is currently in Turkish. English is planned.
 | Multi-core support | Works in QEMU |
 | Firefox | First experiments: the window opens, web pages are not shown yet |
 | Chromium as the engine of Wandering Wolf | First experiments done |
-| Installing to an internal NVMe disk | Planned |
+| Installing to an internal NVMe or SATA disk | Planned |
 | Graphics card driver and Wi-Fi | Planned |
 | DoReMi, ColenA's own programming language | Planned |
 | **ColenA 27**, the first public release | Planned for 2027 |

@@ -65,14 +65,14 @@
     <div id="release" hidden>
       <h2>ColenA <span data-version></span></h2>
       <p class="facts"><span lang="en" id="facts-en"></span><span lang="tr" id="facts-tr"></span></p>
-      <p><a class="button strong" id="zip" href="https://github.com/ahmetemiresaribiyik-design/ColenA-hub/releases"><span lang="en">Download the disk image</span><span lang="tr">Disk imajını indir</span></a></p>
+      <p><a class="button strong" id="iso" href="https://github.com/ahmetemiresaribiyik-design/ColenA-hub/releases"><span lang="en">Download the ISO</span><span lang="tr">ISO dosyasını indir</span></a></p>
       <div class="new"><span lang="en"><ul id="new-en"></ul></span><span lang="tr"><ul id="new-tr"></ul></span></div>
       <p><a id="notes" href="https://github.com/ahmetemiresaribiyik-design/ColenA-hub/releases"><span lang="en">Release notes and known problems</span><span lang="tr">Sürüm notları ve bilinen eksikler</span></a></p>
-      <h3><span lang="en">Write it to a USB drive</span><span lang="tr">USB belleğe yazma</span></h3>
+      <h3><span lang="en">Install it</span><span lang="tr">Kurulum</span></h3>
       <ol>
-        <li><span lang="en">Unzip <code>colena.zip</code>. You get <code>colena.img</code>.</span><span lang="tr"><code>colena.zip</code> dosyasını aç, içinden <code>colena.img</code> çıkar.</span></li>
-        <li><span lang="en">Write the image with Rufus or balenaEtcher. <b>Everything on the USB drive is erased.</b></span><span lang="tr">İmajı Rufus ya da balenaEtcher ile yaz. <b>USB bellekteki her şey silinir.</b></span></li>
-        <li><span lang="en">Turn off Secure Boot in the computer's firmware settings and start from the USB drive.</span><span lang="tr">Bilgisayarın BIOS/UEFI ayarlarında Secure Boot'u kapat ve USB bellekten başlat.</span></li>
+        <li><span lang="en">Write <code>colena.iso</code> to a USB drive with Rufus or balenaEtcher. <b>Everything on the USB drive is erased.</b></span><span lang="tr"><code>colena.iso</code> dosyasını Rufus ya da balenaEtcher ile USB belleğe yaz. <b>USB bellekteki her şey silinir.</b></span></li>
+        <li><span lang="en">Back up your important files. Turn off Secure Boot in the computer's firmware settings and start from the USB drive.</span><span lang="tr">Önemli dosyalarını yedekle. Bilgisayarın BIOS/UEFI ayarlarında Secure Boot'u kapat ve USB bellekten başlat.</span></li>
+        <li><span lang="en">Follow the setup. ColenA is installed in its own partition; you can remove the USB drive afterwards.</span><span lang="tr">Kurulumu izle. ColenA kendi bölümüne kurulur; sonra USB belleği çıkarabilirsin.</span></li>
       </ol>
       <p id="sum-row" class="sum">SHA-256 <code id="sum"></code></p>
     </div>
@@ -83,7 +83,7 @@
       <p><a href="https://github.com/ahmetemiresaribiyik-design/ColenA-hub/releases"><span lang="en">Releases on GitHub</span><span lang="tr">GitHub'daki sürümler</span></a></p>
     </div>
     <dl>
-      <dt><span lang="en">Where it runs</span><span lang="tr">Nerede çalışır</span></dt><dd><span lang="en">Installed on an NVMe disk, in its own partition. The USB drive is only for installing, and ColenA never writes to Windows partitions.</span><span lang="tr">NVMe diske, kendi bölümüne kurulur. USB bellek yalnızca kurulum içindir. ColenA Windows bölümlerine hiç yazmaz.</span></dd>
+      <dt><span lang="en">Where it runs</span><span lang="tr">Nerede çalışır</span></dt><dd><span lang="en">Installed on an NVMe or SATA disk, in its own partition. The USB drive is only for installing, and ColenA never writes to Windows partitions.</span><span lang="tr">NVMe ya da SATA diske, kendi bölümüne kurulur. USB bellek yalnızca kurulum içindir. ColenA Windows bölümlerine hiç yazmaz.</span></dd>
       <dt><span lang="en">Internet</span><span lang="tr">İnternet</span></dt><dd><span lang="en">Wi-Fi on Intel and Realtek cards. Wandering Wolf uses the Chromium engine, so modern websites and video work.</span><span lang="tr">Intel ve Realtek kartlarla Wi-Fi. Wandering Wolf Chromium motorunu kullanır, güncel siteler ve videolar açılır.</span></dd>
       <dt><span lang="en">Hardware</span><span lang="tr">Donanım</span></dt><dd><span lang="en">Graphics acceleration on AMD and Intel, Bluetooth keyboards, mice and headphones.</span><span lang="tr">AMD ve Intel ekran kartı hızlandırması; Bluetooth klavye, fare ve kulaklık.</span></dd>
       <dt><span lang="en">Making apps</span><span lang="tr">Uygulama yapmak</span></dt><dd><span lang="en">DoReMi, ColenA's own programming language, next to Python, C and Rust.</span><span lang="tr">Python, C ve Rust'ın yanında ColenA'nın kendi dili DoReMi.</span></dd>
