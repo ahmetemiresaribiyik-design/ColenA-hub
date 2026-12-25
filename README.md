@@ -14,7 +14,7 @@
 |---|---|
 | ![BetaCode, the code editor](About/screenshots/betacode.png) | ![Settings](About/screenshots/settings.png) |
 
-> **Status: early development (0.5.1).** There is no public download yet.
+> **Status: early development (0.5.2).** There is no public download yet.
 > The first public release is planned as **ColenA 27**. It will appear on the Releases page and on the website.
 
 ## What's here
