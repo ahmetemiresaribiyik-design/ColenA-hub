@@ -10,7 +10,7 @@ with open source libraries where they make sense.
 - **Built-in apps.** File Manager, Notepad, Paint, Calculator, Clock, Image Viewer, Sound Player, Terminal, Task Manager and Minesweeper.
 - **Settings.** Themes, wallpaper, keyboard layout, notifications, sound, power and accessibility.
 - **BetaCode.** A tabbed code editor that runs your scripts with F5.
-- **Wandering Wolf.** A simple tabbed web browser. It does not run JavaScript yet.
+- **Wandering Wolf.** A tabbed web browser. ColenA 27 brings the Chromium engine, with JavaScript, modern websites and video.
 - **Colmail.** A mail app for your existing IMAP and SMTP account.
 - **Accounts.** Each user can protect their files with a password; protected files are encrypted.
 - **Runs Linux programs.** A compatibility layer runs unmodified Linux programs, including Python, Git, curl, GCC and GTK 3 apps.
